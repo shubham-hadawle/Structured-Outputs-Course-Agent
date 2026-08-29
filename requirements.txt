@@ -1,0 +1,10 @@
+# Python 3.12. Everything in this submission runs offline with just this.
+pydantic>=2.7,<3
+
+# The live path (AGENT_MODE=live, which re-records the generator against the real
+# Messages API) additionally needs the Anthropic SDK. It is deliberately NOT pinned
+# here: nothing in this submission imports it unless you set AGENT_MODE=live, and on
+# Windows without long-path support `pip install anthropic` fails on its own
+# filename lengths. If you want the live path:
+#
+#     pip install "anthropic>=1.0,<2"

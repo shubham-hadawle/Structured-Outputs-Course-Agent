@@ -1,0 +1,172 @@
+{
+  "topic": "Structured Outputs",
+  "audience": "An engineer whose pipeline breaks when the model returns prose instead of JSON. They can already call a model API and parse JSON. They have shipped something that works on their laptop and falls over on real traffic.",
+  "capstone": "A schema-validated extraction pipeline with a bounded repair loop: it runs a corpus of real model responses, accepts what conforms, repairs what can be repaired, quarantines the rest, and prints a measured report (parse rate, validity rate, repair yield, quarantine rate, attempts per accepted record) that reproduces exactly on a second run.",
+  "capstone_split": [
+    {
+      "lesson_id": "L1",
+      "piece": "The contract and the defect taxonomy: a closed Pydantic contract, an envelope-safe extractor, and a report saying exactly what is wrong with every response in the corpus.",
+      "useful_alone_because": "A validator that emits typed defects is worth shipping on its own: it converts silent bad rows into a named failure at the boundary, which is the whole difference between a data bug and an alert."
+    },
+    {
+      "lesson_id": "L2",
+      "piece": "The bounded repair loop: defect-driven repair turns, a retryable-versus-terminal split, and an attempt cap.",
+      "useful_alone_because": "A defect-driven repair turn can be dropped in front of an existing parser and lifts the valid rate without changing anything downstream of it."
+    },
+    {
+      "lesson_id": "L3",
+      "piece": "The escalation ladder, the per-record ledger, and the measured report the ladder makes possible.",
+      "useful_alone_because": "The report is what lets a team argue about a prompt or schema change with numbers instead of impressions, and it is the only piece that survives being handed to someone else."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L1",
+      "slug": "lesson-01-the-contract",
+      "title": "The contract, not the parse",
+      "promise": "You stop treating a successful json.loads() as a successful extraction, and you get a validator that tells you precisely which field broke which rule.",
+      "teaches": [
+        "extract a single JSON value from a response that is wrapped in prose or fences",
+        "declare an extraction contract as a closed Pydantic model with explicit enums",
+        "turn a validation failure into a typed defect record with a field path and an error code",
+        "read a defect taxonomy off a whole corpus instead of off one memorable failure"
+      ],
+      "assumes": [],
+      "checkpoints": [
+        {
+          "id": "C1.1",
+          "statement": "Pull the one JSON object out of a response that is fenced, prefaced, or trailed by commentary, without a regex that a brace inside a string value can fool.",
+          "addresses": [
+            "BP2"
+          ]
+        },
+        {
+          "id": "C1.2",
+          "statement": "Turn a failed validation into a list of typed defects, each carrying a field path, an error code, and whether another attempt could plausibly fix it.",
+          "addresses": [
+            "BP1",
+            "BP4"
+          ]
+        },
+        {
+          "id": "C1.3",
+          "statement": "Run the whole corpus through the contract and read off which defect codes actually dominate, rather than the one you happen to remember.",
+          "addresses": [
+            "BP5"
+          ]
+        }
+      ],
+      "build_along": {
+        "name": "Build the contract and the defect report",
+        "consumes": "nothing yet, only the captured response corpus at build/fixtures/raw_responses.jsonl",
+        "produces": "out/contract_report.json, every response in the corpus classified with its defects",
+        "minutes": 18
+      }
+    },
+    {
+      "id": "L2",
+      "slug": "lesson-02-repair-loop",
+      "title": "Repair on purpose",
+      "promise": "You replace the retry that resends the same prompt with a repair turn that names the field, the rule and the value, and you can show what it bought you.",
+      "teaches": [
+        "write a repair turn that feeds the specific defects back instead of resending the prompt",
+        "separate retryable defects from terminal ones so the loop stops when repair cannot help",
+        "bound a repair loop by attempts and by token budget rather than by hope"
+      ],
+      "assumes": [
+        "turn a validation failure into a typed defect record with a field path and an error code",
+        "extract a single JSON value from a response that is wrapped in prose or fences"
+      ],
+      "checkpoints": [
+        {
+          "id": "C2.1",
+          "statement": "Build a repair message out of a defect list that names the field, the rule it broke and the value it broke on, and measure what it does to the valid rate on the same corpus.",
+          "addresses": [
+            "BP3"
+          ]
+        },
+        {
+          "id": "C2.2",
+          "statement": "Classify a defect as retryable or terminal and stop the loop on terminal defects instead of spending another attempt on a failure that cannot move.",
+          "addresses": [
+            "BP3",
+            "BP4"
+          ]
+        }
+      ],
+      "build_along": {
+        "name": "Add a bounded, defect-driven repair loop",
+        "consumes": "../lesson-01-the-contract/out/contract_report.json",
+        "produces": "out/repair_ledger.jsonl, one line per record recording every attempt and its outcome",
+        "minutes": 18
+      }
+    },
+    {
+      "id": "L3",
+      "slug": "lesson-03-the-measured-pipeline",
+      "title": "The pipeline you can measure",
+      "promise": "You end with a pipeline that decides what to do with every single record and prints five numbers that let you defend or reverse your next change.",
+      "teaches": [
+        "escalate through strict parse, repair and quarantine while recording which rung accepted each record",
+        "report parse rate, validity rate, repair yield, quarantine rate and attempts per accepted record",
+        "hold sampling still so a change in the numbers is attributable to the change you made"
+      ],
+      "assumes": [
+        "write a repair turn that feeds the specific defects back instead of resending the prompt",
+        "separate retryable defects from terminal ones so the loop stops when repair cannot help",
+        "turn a validation failure into a typed defect record with a field path and an error code"
+      ],
+      "checkpoints": [
+        {
+          "id": "C3.1",
+          "statement": "Send every record through an escalation ladder and record which rung accepted it, or quarantine it with the defect that put it there, so no record leaves the pipeline unaccounted for.",
+          "addresses": [
+            "BP1",
+            "BP3"
+          ]
+        },
+        {
+          "id": "C3.2",
+          "statement": "Print the five numbers that describe pipeline health, and say which of them moves in the wrong direction when you loosen the contract to make validation pass.",
+          "addresses": [
+            "BP5"
+          ]
+        },
+        {
+          "id": "C3.3",
+          "statement": "Re-run the pipeline and get byte-identical numbers, so a later difference can be attributed to your change rather than to sampling.",
+          "addresses": [
+            "BP5"
+          ]
+        }
+      ],
+      "build_along": {
+        "name": "Assemble the escalation ladder and the measured report",
+        "consumes": "../lesson-02-repair-loop/out/repair_ledger.jsonl",
+        "produces": "out/report.md and out/pipeline_ledger.jsonl, the capstone pipeline and the report it prints",
+        "minutes": 20
+      }
+    }
+  ],
+  "vocabulary": [
+    "JSON Schema",
+    "Pydantic model_validate",
+    "additionalProperties: false",
+    "structured outputs mode (output_config.format)",
+    "strict tool use",
+    "constrained decoding",
+    "JSONDecodeError",
+    "raw_decode",
+    "validation error loc (field path)",
+    "enum drift",
+    "type coercion",
+    "bounded retry",
+    "dead-letter queue",
+    "quarantine",
+    "stop_reason",
+    "max_tokens truncation",
+    "refusal",
+    "schema evolution",
+    "idempotency"
+  ]
+}

@@ -1,0 +1,21 @@
+captured repair turns: 15
+  r011 attempt 1
+  r014 attempt 1
+  r016 attempt 1
+  r018 attempt 1
+  r020 attempt 1
+  r022 attempt 1
+  r024 attempt 1
+  r024 attempt 2
+  r026 attempt 1
+  r030 attempt 1
+  r032 attempt 1
+  r032 attempt 2
+  r038 attempt 1
+  r038 attempt 2
+  r040 attempt 1
+
+(r011, 1) replayed 370 chars
+(r011, 7) raised: MissingRepairTurn
+
+CHECK: recorded turns replay, unrecorded ones raise -> (r011,1) ok, (r011,7) raised

@@ -1,0 +1,9 @@
+# Writeup
+
+## What I cut, and why
+
+The biggest cut was a fourth lesson on schema evolution — versioning a contract while records written under the old one are still in flight. It is the next real problem this audience hits, and it did not fit: the capstone splits into exactly three pieces that are each useful standing alone, and a fourth lesson would have thinned all three to buy one that consumed nothing and completed nothing. I also cut streaming partial-JSON parsing, the grammar internals of constrained decoding, and transport-level retries against 429s and 5xxs. Each turns the lesson into one about a mechanism rather than a decision. The hardest cut was a labelled gold set. It would have let the course measure correctness instead of conformance, which is what I most want it to do — but forty defensible labels is a course of its own, and half of one teaches the wrong lesson about evaluation.
+
+## Where the course is weakest
+
+It measures conformance and lets that stand in for quality. Validity rate, repair yield and quarantine rate all count records that satisfy the schema, so a record where the model read a routine billing question and confidently returned `severity: critical` passes every one of them. I say so in section 3.3 and print it at the foot of the generated report, but disclosure is not a fix: the learner finishes holding a pipeline whose dashboard can be green while its output is wrong. Second, the corpus is forty records, so one record is 2.5 points and the figures the build-alongs assert — 80% repair yield, two records rescued by normalisation — are exact for this fixture and inside the noise anywhere else. Third, rung 0 of the ladder, the constrained call, is disclosed but not implemented, because the corpus was deliberately captured with structured outputs mode off.

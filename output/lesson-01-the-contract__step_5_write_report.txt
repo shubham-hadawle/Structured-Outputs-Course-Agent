@@ -1,0 +1,2 @@
+wrote out\contract_report.json (24771 bytes)
+CHECK: report written and reloadable -> contract_report.json, 40 records, 27 valid

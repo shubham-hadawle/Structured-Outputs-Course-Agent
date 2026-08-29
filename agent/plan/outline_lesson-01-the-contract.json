@@ -1,0 +1,54 @@
+{
+  "lesson_id": "L1",
+  "sections": [
+    {
+      "id": "1.1",
+      "title": "Two gates, and only one of them is in your code",
+      "one_idea": "A response has to clear a parse gate and a contract gate, and pipelines that implement only the first leak parseable-but-unusable records into everything downstream.",
+      "covers": [
+        "BP1"
+      ],
+      "target_words": 450
+    },
+    {
+      "id": "1.2",
+      "title": "Turn on the constraint before you build the workaround",
+      "one_idea": "Structured outputs mode and strict tool use remove the syntactic half of this problem at the API boundary, and knowing exactly what they still do not guarantee is what decides how much validation you keep.",
+      "covers": [
+        "BP1"
+      ],
+      "target_words": 470
+    },
+    {
+      "id": "1.3",
+      "title": "Getting the object out of the envelope",
+      "one_idea": "Finding JSON inside a response is a parsing problem rather than a pattern-matching one, so let the decoder decide where the value ends instead of a regex.",
+      "covers": [
+        "BP2"
+      ],
+      "target_words": 440
+    },
+    {
+      "id": "1.4",
+      "title": "A defect is data, not an exception",
+      "one_idea": "A validation failure should leave behind a typed record carrying a field path, an error code and a retryable verdict, because every decision downstream branches on which rule broke rather than on the fact that something did.",
+      "covers": [
+        "BP1",
+        "BP4"
+      ],
+      "target_words": 450
+    },
+    {
+      "id": "1.5",
+      "title": "Read the corpus, not the anecdote",
+      "one_idea": "Aggregate defect codes across a whole corpus before you change anything, because the failure you remember is almost never the one that dominates the run.",
+      "covers": [
+        "BP5",
+        "BP4"
+      ],
+      "target_words": 410
+    }
+  ],
+  "diagram_brief": "The two gates in series with the leak between them: a raw response entering, the parse gate rejecting only text that is not JSON, the contract gate rejecting the four defect families by name, and the unguarded path where parseable-but-invalid records reach the database. The point is the absence of a step, which is exactly what prose cannot show; the reader should be able to put a finger on where their own pipeline stops.",
+  "diagram_after": "1.1"
+}

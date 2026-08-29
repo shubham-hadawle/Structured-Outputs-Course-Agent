@@ -1,0 +1,4 @@
+run 1: 589d6212f052c5b80e36d0bbb249ceb7c9bce5d2858df97b0645c80a3d34bc10
+run 2: 589d6212f052c5b80e36d0bbb249ceb7c9bce5d2858df97b0645c80a3d34bc10
+
+CHECK: two runs produce byte-identical reports -> sha256 match

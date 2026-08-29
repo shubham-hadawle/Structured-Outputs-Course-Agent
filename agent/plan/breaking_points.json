@@ -1,0 +1,36 @@
+{
+  "topic": "Structured Outputs",
+  "audience": "An engineer whose pipeline breaks when the model returns prose instead of JSON. They can already call a model API and parse JSON. They have shipped something that works on their laptop and falls over on real traffic.",
+  "breaking_points": [
+    {
+      "id": "BP1",
+      "name": "Parseable JSON that is not a usable record",
+      "symptom": "json.loads() returns a dict, and then something three functions away raises a KeyError on a field I can see sitting right there in the log line.",
+      "why_it_persists": "The parse is the visible step, so it quietly becomes the definition of success. The actual contract lives in the head of whoever wrote the prompt and nowhere in the code, so nothing between the model and the database ever checks it, and the failure surfaces at the layer least able to explain it."
+    },
+    {
+      "id": "BP2",
+      "name": "Grabbing the object with a regex from the first brace to the last",
+      "symptom": "It worked on every response I tried by hand. Then a customer wrote a brace in their ticket text and the extracted record came out subtly wrong instead of failing loudly.",
+      "why_it_persists": "The regex succeeds far more often than it fails, so it accumulates trust. When it does fail it returns a value rather than raising, so the damage arrives days later as bad rows rather than as a stack trace next to the call that caused it."
+    },
+    {
+      "id": "BP3",
+      "name": "Retrying the identical prompt and calling it error handling",
+      "symptom": "I wrapped the call in a retry with exponential backoff. The valid rate barely moved, but latency at p99 and the monthly bill both went up.",
+      "why_it_persists": "Retry is the correct reflex for every other failure in a networked service, and the code path looks identical: something threw, try again. A deterministic contract violation is not transient, but it arrives at the same except block as a 429, so it inherits the same treatment and nobody separates them."
+    },
+    {
+      "id": "BP4",
+      "name": "Blaming the model for a defect the schema caused",
+      "symptom": "The model keeps 'ignoring' a field. Making the prompt more emphatic does not help, and the failures cluster on inputs where the information genuinely is not present.",
+      "why_it_persists": "Required-versus-optional gets decided once, early, when every example on the desk happens to have the field, and nothing afterwards reopens that decision. Every later failure looks like a model problem because the model is the layer that appears to be varying, so the fix is always attempted in the prompt."
+    },
+    {
+      "id": "BP5",
+      "name": "\"It mostly works\" as the only quality number anyone has",
+      "symptom": "Someone asks whether last week's prompt change actually helped, and the honest answer is that it feels better and nobody has complained.",
+      "why_it_persists": "Measuring requires naming the failure modes first, which is unglamorous work that ships no feature. And two runs over the same inputs disagree because of sampling, which reads as evidence that measurement here is hopeless rather than as a variable to hold still."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+r011 - the ticket says production is down; the model answered the question
+  status : invalid
+  record : None
+  defect : - severity: Input should be 'low', 'medium', 'high' or 'critical' (got 'Urgent') [enum]  retryable=True
+
+CHECK: r011 produces one defect at severity -> enum: 'Urgent'
+CHECK: a conforming response yields a record and no defects -> valid, 0 defects
+{
+  "path": "severity",
+  "code": "enum",
+  "message": "Input should be 'low', 'medium', 'high' or 'critical'",
+  "value": "Urgent",
+  "retryable": true
+}

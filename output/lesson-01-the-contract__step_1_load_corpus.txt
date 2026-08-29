@@ -1,0 +1,12 @@
+corpus: 40 captured responses from raw_responses.jsonl
+
+responses a bare json.loads() cannot read (7):
+  r003  JSONDecodeError: Expecting value
+  r006  JSONDecodeError: Expecting value
+  r009  JSONDecodeError: Extra data
+  r028  JSONDecodeError: Extra data
+  r030  JSONDecodeError: Unterminated string starting at
+  r034  JSONDecodeError: Expecting value
+  r036  JSONDecodeError: Expecting value
+
+CHECK: naive json.loads parses raw responses -> 33/40 (82.5%)

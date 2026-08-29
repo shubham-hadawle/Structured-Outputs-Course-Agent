@@ -1,0 +1,10 @@
+{
+  "model": "claude-opus-5",
+  "mode": "replay",
+  "effort": "high",
+  "max_tokens": 16000,
+  "max_repairs": 2,
+  "topic": "Structured Outputs",
+  "audience": "An engineer whose pipeline breaks when the model returns prose instead of JSON. They can already call a model API and parse JSON. They have shipped something that works on their laptop and falls over on real traffic.",
+  "capstone": "A schema-validated extraction pipeline with a bounded repair loop: it runs a corpus of real model responses, accepts what conforms, repairs what can be repaired, quarantines the rest, and prints a measured report (parse rate, validity rate, repair yield, quarantine rate, attempts per accepted record) that reproduces exactly on a second run."
+}

@@ -1,0 +1,5 @@
+lesson two ledger: 12 records that entered its loop
+  r014: repaired -> normalised
+  r016: repaired -> normalised
+
+CHECK: adding the normalisation rung moved exactly the records it should -> 2 changed, repaired 10 -> 8

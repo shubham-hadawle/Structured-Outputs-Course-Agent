@@ -1,0 +1,44 @@
+  r001  strict      
+  r002  strict      
+  r003  strict      
+  r004  strict      
+  r005  strict      
+  r006  strict      
+  r007  strict      
+  r008  strict      
+  r009  strict      
+  r010  strict      
+  r011  repaired     attempts=1
+  r012  strict      
+  r013  strict      
+  r014  normalised   via ['strip_currency']
+  r015  strict      
+  r016  normalised   via ['nullish_to_null']
+  r017  strict      
+  r018  repaired     attempts=1
+  r019  strict      
+  r020  repaired     attempts=1
+  r021  strict      
+  r022  repaired     attempts=1
+  r023  strict      
+  r024  repaired     attempts=2
+  r025  strict      
+  r026  repaired     attempts=1
+  r027  strict      
+  r028  strict      
+  r029  strict      
+  r030  repaired     attempts=1
+  r031  strict      
+  r032  quarantined  (no_progress) attempts=2
+  r033  strict      
+  r034  quarantined  (refusal)
+  r035  strict      
+  r036  strict      
+  r037  strict      
+  r038  quarantined  (no_progress) attempts=2
+  r039  strict      
+  r040  repaired     attempts=1
+
+wrote pipeline_ledger.jsonl (40 lines), 13 model calls
+
+CHECK: every record leaves by exactly one named exit -> normalised 2 + quarantined 3 + repaired 8 + strict 27 = 40

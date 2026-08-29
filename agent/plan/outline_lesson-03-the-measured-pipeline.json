@@ -1,0 +1,45 @@
+{
+  "lesson_id": "L3",
+  "sections": [
+    {
+      "id": "3.1",
+      "title": "The escalation ladder and the rung that catches nothing",
+      "one_idea": "Every record should leave the pipeline by exactly one named exit, and giving each rung a name is what turns an outage into a number that already existed.",
+      "covers": [
+        "BP1",
+        "BP3"
+      ],
+      "target_words": 460
+    },
+    {
+      "id": "3.2",
+      "title": "One ledger line per record",
+      "one_idea": "Aggregate counters cannot tell you why a rate moved, so the pipeline should write one line per record recording the rung that accepted it, the attempts it took and the defects it hit.",
+      "covers": [
+        "BP5"
+      ],
+      "target_words": 440
+    },
+    {
+      "id": "3.3",
+      "title": "Five numbers, and the one that hides the others",
+      "one_idea": "Parse rate, validity rate, repair yield, quarantine rate and attempts per accepted record have to be read together, because loosening the contract improves the first four while making the pipeline worse.",
+      "covers": [
+        "BP5",
+        "BP4"
+      ],
+      "target_words": 470
+    },
+    {
+      "id": "3.4",
+      "title": "Make the run reproducible or stop measuring",
+      "one_idea": "A number you cannot reproduce cannot be attributed, so the corpus, the ordering and the model responses all have to be held still before any comparison between two runs means anything.",
+      "covers": [
+        "BP5"
+      ],
+      "target_words": 430
+    }
+  ],
+  "diagram_brief": "The corpus as a funnel through the ladder, with each rung labelled by its exit and the count that leaves there: 40 in, strict-accepted, repair-accepted, quarantined, and the arrows annotated with which of the five metrics is computed from which pair of counts. Prose has to name the metrics one at a time, which is exactly why nobody remembers that repair yield and quarantine rate are computed off different denominators.",
+  "diagram_after": "3.3"
+}

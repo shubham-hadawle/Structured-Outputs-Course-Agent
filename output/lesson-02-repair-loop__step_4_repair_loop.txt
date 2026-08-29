@@ -1,0 +1,19 @@
+  r011  repaired          attempts=1  entered_with=enum
+  r014  repaired          attempts=1  entered_with=float_parsing
+  r016  repaired          attempts=1  entered_with=float_parsing
+  r018  repaired          attempts=1  entered_with=missing
+  r020  repaired          attempts=1  entered_with=list_type
+  r022  repaired          attempts=1  entered_with=extra_forbidden
+  r024  repaired          attempts=2  entered_with=string_too_long
+  r026  repaired          attempts=1  entered_with=string_pattern_mismatch
+  r030  repaired          attempts=1  entered_with=truncated_json
+  r032  no_progress       attempts=2  entered_with=extra_forbidden,missing
+  r038  no_progress       attempts=2  entered_with=missing
+  r040  repaired          attempts=1  entered_with=enum
+
+exits: {'repaired': 10, 'no_progress': 2} + terminal (never entered): 1
+wrote repair_ledger.jsonl (12 lines), 15 model calls
+
+CHECK: the loop stops for a named reason every time -> repaired 10, no_progress 2, terminal 1
+
+CHECK: a tight budget changes the outcome -> repaired 10 -> 4, budget_exhausted 8

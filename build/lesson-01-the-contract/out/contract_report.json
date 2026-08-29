@@ -1,0 +1,777 @@
+{
+  "contract": "Ticket (extra=forbid, 3 closed enums, 6 required fields)",
+  "corpus": "raw_responses.jsonl",
+  "records": [
+    {
+      "defects": [],
+      "id": "r001",
+      "record": {
+        "category": "billing",
+        "customer_email": "tom.reyes@finchmail.com",
+        "needs_human": true,
+        "product_ids": [
+          "SKU-114"
+        ],
+        "refund_amount_usd": 89.0,
+        "refund_requested": true,
+        "sentiment": "negative",
+        "severity": "medium",
+        "summary": "Customer was billed twice for the March invoice and is requesting a refund of one charge.",
+        "ticket_id": "TCK-1001"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r002",
+      "record": {
+        "category": "bug",
+        "customer_email": "dana.k@orbitlabs.io",
+        "needs_human": false,
+        "product_ids": [
+          "SKU-207"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "Export button on the reports page hangs indefinitely in Chrome.",
+        "ticket_id": "TCK-1002"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r003",
+      "record": {
+        "category": "account_access",
+        "customer_email": "e.marchetti@cobaltwave.it",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "medium",
+        "summary": "Customer is locked out after repeated failed login attempts and needs a reset.",
+        "ticket_id": "TCK-1003"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r004",
+      "record": {
+        "category": "feature_request",
+        "customer_email": "p.osei@nightwatch.co",
+        "needs_human": false,
+        "product_ids": [],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "positive",
+        "severity": "low",
+        "summary": "Customer requests a dark mode for use during night shifts.",
+        "ticket_id": "TCK-1004"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r005",
+      "record": {
+        "category": "bug",
+        "customer_email": "m.villalobos@acme-parts.com",
+        "needs_human": true,
+        "product_ids": [
+          "SKU-301"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "Importer crashes reproducibly when uploading CSV files larger than roughly 50MB.",
+        "ticket_id": "TCK-1005"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r006",
+      "record": {
+        "category": "billing",
+        "customer_email": "y.sorensen@fjordline.dk",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": 19.99,
+        "refund_requested": true,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "Customer was charged 19.99 after cancelling in January and requests a refund.",
+        "ticket_id": "TCK-1006"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r007",
+      "record": {
+        "category": "other",
+        "customer_email": "lin.zhao@bellcurve.dev",
+        "needs_human": false,
+        "product_ids": [],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "positive",
+        "severity": "low",
+        "summary": "Customer is sending positive feedback about the improved search, no action required.",
+        "ticket_id": "TCK-1007"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r008",
+      "record": {
+        "category": "bug",
+        "customer_email": "r.ahmadi@porthole.net",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "Two-factor authentication codes arrive delayed by over five minutes and expire before use.",
+        "ticket_id": "TCK-1008"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r009",
+      "record": {
+        "category": "billing",
+        "customer_email": "t.eriksson@nordskog.se",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": 129.0,
+        "refund_requested": true,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "Customer was double billed for a second consecutive month and is requesting a refund.",
+        "ticket_id": "TCK-1009"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r010",
+      "record": {
+        "category": "account_access",
+        "customer_email": "j.whitfield@cranemark.org",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "Customer cannot access their account after an email change; the reset link reports invalid.",
+        "ticket_id": "TCK-1010"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "enum",
+          "message": "Input should be 'low', 'medium', 'high' or 'critical'",
+          "path": "severity",
+          "retryable": true,
+          "value": "Urgent"
+        }
+      ],
+      "id": "r011",
+      "record": null,
+      "status": "invalid"
+    },
+    {
+      "defects": [],
+      "id": "r012",
+      "record": {
+        "category": "feature_request",
+        "customer_email": "dev@hexatile.io",
+        "needs_human": false,
+        "product_ids": [
+          "SKU-118"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "neutral",
+        "severity": "medium",
+        "summary": "Customer requests webhook support for the events API to replace 30 second polling.",
+        "ticket_id": "TCK-1012"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r013",
+      "record": {
+        "category": "billing",
+        "customer_email": "a.nowak@ridgeline.co",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "medium",
+        "summary": "Tax was applied at 20% on invoice 88213 despite the customer holding tax exempt status.",
+        "ticket_id": "TCK-1013"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "float_parsing",
+          "message": "Input should be a valid number, unable to parse string as a number",
+          "path": "refund_amount_usd",
+          "retryable": true,
+          "value": "$45.00"
+        }
+      ],
+      "id": "r014",
+      "record": null,
+      "status": "invalid"
+    },
+    {
+      "defects": [],
+      "id": "r015",
+      "record": {
+        "category": "bug",
+        "customer_email": "k.tanaka@mistral-works.jp",
+        "needs_human": false,
+        "product_ids": [
+          "SKU-142"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "medium",
+        "summary": "Search returns no results for queries containing an apostrophe.",
+        "ticket_id": "TCK-1015"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "float_parsing",
+          "message": "Input should be a valid number, unable to parse string as a number",
+          "path": "refund_amount_usd",
+          "retryable": true,
+          "value": "N/A"
+        }
+      ],
+      "id": "r016",
+      "record": null,
+      "status": "invalid"
+    },
+    {
+      "defects": [],
+      "id": "r017",
+      "record": {
+        "category": "account_access",
+        "customer_email": "it@northgate-school.edu",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "critical",
+        "summary": "SSO login redirects back to the login page for all users at the organisation since Tuesday.",
+        "ticket_id": "TCK-1017"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "missing",
+          "message": "Field required",
+          "path": "customer_email",
+          "retryable": true,
+          "value": {
+            "category": "billing",
+            "needs_human": true,
+            "product_ids": [],
+            "refund_amount_usd": 60.0,
+            "refund_requested": true,
+            "sentiment": "negative",
+            "severity": "medium",
+            "summary": "Customer is still waiting on a credit promised two weeks ago in ticket 4471.",
+            "ticket_id": "TCK-1018"
+          }
+        }
+      ],
+      "id": "r018",
+      "record": null,
+      "status": "invalid"
+    },
+    {
+      "defects": [],
+      "id": "r019",
+      "record": {
+        "category": "bug",
+        "customer_email": "s.ferreira@quaymetrics.com",
+        "needs_human": false,
+        "product_ids": [
+          "SKU-233"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "neutral",
+        "severity": "low",
+        "summary": "Audit log timestamps are shown in UTC in the UI but exported in local time.",
+        "ticket_id": "TCK-1019"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "list_type",
+          "message": "Input should be a valid list",
+          "path": "product_ids",
+          "retryable": true,
+          "value": null
+        }
+      ],
+      "id": "r020",
+      "record": null,
+      "status": "invalid"
+    },
+    {
+      "defects": [],
+      "id": "r021",
+      "record": {
+        "category": "feature_request",
+        "customer_email": "h.mbeki@stellarpost.co.za",
+        "needs_human": false,
+        "product_ids": [
+          "SKU-190"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "medium",
+        "summary": "Customer requests bulk editing on the tags screen; editing 400 tags individually is impractical.",
+        "ticket_id": "TCK-1021"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "extra_forbidden",
+          "message": "Extra inputs are not permitted",
+          "path": "confidence",
+          "retryable": true,
+          "value": 0.92
+        }
+      ],
+      "id": "r022",
+      "record": null,
+      "status": "invalid"
+    },
+    {
+      "defects": [],
+      "id": "r023",
+      "record": {
+        "category": "bug",
+        "customer_email": "c.leblanc@vireo.fr",
+        "needs_human": true,
+        "product_ids": [
+          "SKU-155"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "PDF export omits the final row of every table, reproduced across three documents.",
+        "ticket_id": "TCK-1023"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "string_too_long",
+          "message": "String should have at most 200 characters",
+          "path": "summary",
+          "retryable": true,
+          "value": "The customer operates three separate workspaces and reports that the middle workspace has stopped syncing entirely while the other two continue to function normally, a problem which began immediately following the scheduled maintenance window on the 14th and which persisted after they attempted to reauthorise the connection."
+        }
+      ],
+      "id": "r024",
+      "record": null,
+      "status": "invalid"
+    },
+    {
+      "defects": [],
+      "id": "r025",
+      "record": {
+        "category": "account_access",
+        "customer_email": "admin@lodestar-hq.com",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "medium",
+        "summary": "A teammate invitation sent three days ago never arrived and is not in spam.",
+        "ticket_id": "TCK-1025"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "string_pattern_mismatch",
+          "message": "each product id must match SKU-<three digits>",
+          "path": "product_ids",
+          "retryable": true,
+          "value": [
+            "SKU-45"
+          ]
+        }
+      ],
+      "id": "r026",
+      "record": null,
+      "status": "invalid"
+    },
+    {
+      "defects": [],
+      "id": "r027",
+      "record": {
+        "category": "billing",
+        "customer_email": "f.dubois@atelier-nine.fr",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": 240.0,
+        "refund_requested": true,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "Customer was billed the annual rate after downgrading to monthly and requests a 240 USD refund.",
+        "ticket_id": "TCK-1027"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "multiple_objects",
+          "message": "2 top-level objects in one response; took the first",
+          "path": "<root>",
+          "retryable": true,
+          "value": 2
+        }
+      ],
+      "id": "r028",
+      "record": {
+        "category": "bug",
+        "customer_email": "q.delacroix@ambergate.be",
+        "needs_human": false,
+        "product_ids": [
+          "SKU-260"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "medium",
+        "summary": "CSV export is missing a column.",
+        "ticket_id": "TCK-1028"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r029",
+      "record": {
+        "category": "feature_request",
+        "customer_email": "security@quillford.com",
+        "needs_human": false,
+        "product_ids": [
+          "SKU-402"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "neutral",
+        "severity": "high",
+        "summary": "Customer requests SAML group sync to avoid manually managing 900 user accounts.",
+        "ticket_id": "TCK-1029"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "truncated_json",
+          "message": "response was cut off before the object closed",
+          "path": "<root>",
+          "retryable": true,
+          "value": "{\n  \"ticket_id\": \"TCK-1030\",\n  \"category\": \"billing\",\n  \"sev..."
+        }
+      ],
+      "id": "r030",
+      "record": null,
+      "status": "truncated_json"
+    },
+    {
+      "defects": [],
+      "id": "r031",
+      "record": {
+        "category": "bug",
+        "customer_email": "b.osborne@tidewater.io",
+        "needs_human": true,
+        "product_ids": [
+          "SKU-088"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "Android app logs the user out whenever the app is backgrounded, on Android 14.",
+        "ticket_id": "TCK-1031"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "missing",
+          "message": "Field required",
+          "path": "ticket_id",
+          "retryable": true,
+          "value": {
+            "result": "{\"ticket_id\": \"TCK-1032\", \"category\": \"other\", \"severity\": \"low\", \"customer_email\": \"a.brennan@dunmore-civil.ie\", \"refund_requested\": false, \"refund_amount_usd\": null, \"product_ids\": [], \"summary\": \"Customer cannot find where to change the billing contact in settings.\", \"sentiment\": \"neutral\", \"needs_human\": false}"
+          }
+        },
+        {
+          "code": "missing",
+          "message": "Field required",
+          "path": "category",
+          "retryable": true,
+          "value": {
+            "result": "{\"ticket_id\": \"TCK-1032\", \"category\": \"other\", \"severity\": \"low\", \"customer_email\": \"a.brennan@dunmore-civil.ie\", \"refund_requested\": false, \"refund_amount_usd\": null, \"product_ids\": [], \"summary\": \"Customer cannot find where to change the billing contact in settings.\", \"sentiment\": \"neutral\", \"needs_human\": false}"
+          }
+        },
+        {
+          "code": "missing",
+          "message": "Field required",
+          "path": "severity",
+          "retryable": true,
+          "value": {
+            "result": "{\"ticket_id\": \"TCK-1032\", \"category\": \"other\", \"severity\": \"low\", \"customer_email\": \"a.brennan@dunmore-civil.ie\", \"refund_requested\": false, \"refund_amount_usd\": null, \"product_ids\": [], \"summary\": \"Customer cannot find where to change the billing contact in settings.\", \"sentiment\": \"neutral\", \"needs_human\": false}"
+          }
+        },
+        {
+          "code": "missing",
+          "message": "Field required",
+          "path": "customer_email",
+          "retryable": true,
+          "value": {
+            "result": "{\"ticket_id\": \"TCK-1032\", \"category\": \"other\", \"severity\": \"low\", \"customer_email\": \"a.brennan@dunmore-civil.ie\", \"refund_requested\": false, \"refund_amount_usd\": null, \"product_ids\": [], \"summary\": \"Customer cannot find where to change the billing contact in settings.\", \"sentiment\": \"neutral\", \"needs_human\": false}"
+          }
+        },
+        {
+          "code": "missing",
+          "message": "Field required",
+          "path": "refund_requested",
+          "retryable": true,
+          "value": {
+            "result": "{\"ticket_id\": \"TCK-1032\", \"category\": \"other\", \"severity\": \"low\", \"customer_email\": \"a.brennan@dunmore-civil.ie\", \"refund_requested\": false, \"refund_amount_usd\": null, \"product_ids\": [], \"summary\": \"Customer cannot find where to change the billing contact in settings.\", \"sentiment\": \"neutral\", \"needs_human\": false}"
+          }
+        },
+        {
+          "code": "missing",
+          "message": "Field required",
+          "path": "summary",
+          "retryable": true,
+          "value": {
+            "result": "{\"ticket_id\": \"TCK-1032\", \"category\": \"other\", \"severity\": \"low\", \"customer_email\": \"a.brennan@dunmore-civil.ie\", \"refund_requested\": false, \"refund_amount_usd\": null, \"product_ids\": [], \"summary\": \"Customer cannot find where to change the billing contact in settings.\", \"sentiment\": \"neutral\", \"needs_human\": false}"
+          }
+        },
+        {
+          "code": "missing",
+          "message": "Field required",
+          "path": "sentiment",
+          "retryable": true,
+          "value": {
+            "result": "{\"ticket_id\": \"TCK-1032\", \"category\": \"other\", \"severity\": \"low\", \"customer_email\": \"a.brennan@dunmore-civil.ie\", \"refund_requested\": false, \"refund_amount_usd\": null, \"product_ids\": [], \"summary\": \"Customer cannot find where to change the billing contact in settings.\", \"sentiment\": \"neutral\", \"needs_human\": false}"
+          }
+        },
+        {
+          "code": "missing",
+          "message": "Field required",
+          "path": "needs_human",
+          "retryable": true,
+          "value": {
+            "result": "{\"ticket_id\": \"TCK-1032\", \"category\": \"other\", \"severity\": \"low\", \"customer_email\": \"a.brennan@dunmore-civil.ie\", \"refund_requested\": false, \"refund_amount_usd\": null, \"product_ids\": [], \"summary\": \"Customer cannot find where to change the billing contact in settings.\", \"sentiment\": \"neutral\", \"needs_human\": false}"
+          }
+        },
+        {
+          "code": "extra_forbidden",
+          "message": "Extra inputs are not permitted",
+          "path": "result",
+          "retryable": true,
+          "value": "{\"ticket_id\": \"TCK-1032\", \"category\": \"other\", \"severity\": \"low\", \"customer_email\": \"a.brennan@dunmore-civil.ie\", \"refund_requested\": false, \"refund_amount_usd\": null, \"product_ids\": [], \"summary\": \"Customer cannot find where to change the billing contact in settings.\", \"sentiment\": \"neutral\", \"needs_human\": false}"
+        }
+      ],
+      "id": "r032",
+      "record": null,
+      "status": "invalid"
+    },
+    {
+      "defects": [],
+      "id": "r033",
+      "record": {
+        "category": "account_access",
+        "customer_email": "ops@harborlight.co",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "critical",
+        "summary": "Workspace ownership cannot be transferred after the sole admin left the company.",
+        "ticket_id": "TCK-1033"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "refusal",
+          "message": "response contains no JSON object at all",
+          "path": "<root>",
+          "retryable": false,
+          "value": "I am not able to extract a structured ticket from this. The ..."
+        }
+      ],
+      "id": "r034",
+      "record": null,
+      "status": "refusal"
+    },
+    {
+      "defects": [],
+      "id": "r035",
+      "record": {
+        "category": "bug",
+        "customer_email": "n.petrov@arclight-data.com",
+        "needs_human": true,
+        "product_ids": [
+          "SKU-511"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "API returns 429 at roughly 600 requests despite rate limit headers advertising 1000.",
+        "ticket_id": "TCK-1035"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r036",
+      "record": {
+        "category": "bug",
+        "customer_email": "f.ostrowski@lanternbyte.com",
+        "needs_human": true,
+        "product_ids": [
+          "SKU-903"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "negative",
+        "severity": "medium",
+        "summary": "Template rendering fails on field names containing braces, reported as: use {handler} } breaks it.",
+        "ticket_id": "TCK-1036"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [],
+      "id": "r037",
+      "record": {
+        "category": "billing",
+        "customer_email": "g.iyer@pallas-textiles.in",
+        "needs_human": true,
+        "product_ids": [],
+        "refund_amount_usd": 75.5,
+        "refund_requested": true,
+        "sentiment": "negative",
+        "severity": "high",
+        "summary": "A processed refund of 75.50 USD has not reached the customer after twelve days.",
+        "ticket_id": "TCK-1037"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "missing",
+          "message": "Field required",
+          "path": "customer_email",
+          "retryable": true,
+          "value": {
+            "category": "other",
+            "needs_human": true,
+            "product_ids": [],
+            "refund_amount_usd": null,
+            "refund_requested": false,
+            "sentiment": "neutral",
+            "severity": "low",
+            "summary": "Customer is requesting that their account be closed.",
+            "ticket_id": "TCK-1038"
+          }
+        }
+      ],
+      "id": "r038",
+      "record": null,
+      "status": "invalid"
+    },
+    {
+      "defects": [],
+      "id": "r039",
+      "record": {
+        "category": "feature_request",
+        "customer_email": "w.okafor@brightsilo.ng",
+        "needs_human": false,
+        "product_ids": [
+          "SKU-329"
+        ],
+        "refund_amount_usd": null,
+        "refund_requested": false,
+        "sentiment": "neutral",
+        "severity": "low",
+        "summary": "Customer requests a scheduled reports API and notes the SKU-329 documentation is out of date.",
+        "ticket_id": "TCK-1039"
+      },
+      "status": "valid"
+    },
+    {
+      "defects": [
+        {
+          "code": "enum",
+          "message": "Input should be 'billing', 'bug', 'feature_request', 'account_access' or 'other'",
+          "path": "category",
+          "retryable": true,
+          "value": "billing issue"
+        }
+      ],
+      "id": "r040",
+      "record": null,
+      "status": "invalid"
+    }
+  ]
+}

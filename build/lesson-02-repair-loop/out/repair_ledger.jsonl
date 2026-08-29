@@ -1,0 +1,12 @@
+{"approx_tokens": 474, "attempts": [{"accepted": true, "defect_codes": [], "n": 1, "signature": "e3b0c44298fc"}], "entered_with": ["enum"], "exit": "repaired", "id": "r011"}
+{"approx_tokens": 466, "attempts": [{"accepted": true, "defect_codes": [], "n": 1, "signature": "e3b0c44298fc"}], "entered_with": ["float_parsing"], "exit": "repaired", "id": "r014"}
+{"approx_tokens": 458, "attempts": [{"accepted": true, "defect_codes": [], "n": 1, "signature": "e3b0c44298fc"}], "entered_with": ["float_parsing"], "exit": "repaired", "id": "r016"}
+{"approx_tokens": 511, "attempts": [{"accepted": true, "defect_codes": [], "n": 1, "signature": "e3b0c44298fc"}], "entered_with": ["missing"], "exit": "repaired", "id": "r018"}
+{"approx_tokens": 450, "attempts": [{"accepted": true, "defect_codes": [], "n": 1, "signature": "e3b0c44298fc"}], "entered_with": ["list_type"], "exit": "repaired", "id": "r020"}
+{"approx_tokens": 456, "attempts": [{"accepted": true, "defect_codes": [], "n": 1, "signature": "e3b0c44298fc"}], "entered_with": ["extra_forbidden"], "exit": "repaired", "id": "r022"}
+{"approx_tokens": 1192, "attempts": [{"accepted": false, "defect_codes": ["string_too_long"], "n": 1, "signature": "e2bd09a0f184"}, {"accepted": true, "defect_codes": [], "n": 2, "signature": "e3b0c44298fc"}], "entered_with": ["string_too_long"], "exit": "repaired", "id": "r024"}
+{"approx_tokens": 475, "attempts": [{"accepted": true, "defect_codes": [], "n": 1, "signature": "e3b0c44298fc"}], "entered_with": ["string_pattern_mismatch"], "exit": "repaired", "id": "r026"}
+{"approx_tokens": 455, "attempts": [{"accepted": true, "defect_codes": [], "n": 1, "signature": "e3b0c44298fc"}], "entered_with": ["truncated_json"], "exit": "repaired", "id": "r030"}
+{"approx_tokens": 2554, "attempts": [{"accepted": false, "defect_codes": ["extra_forbidden", "missing"], "n": 1, "signature": "51b687118750"}, {"accepted": false, "defect_codes": ["extra_forbidden", "missing"], "n": 2, "signature": "51b687118750"}], "entered_with": ["extra_forbidden", "missing"], "exit": "no_progress", "id": "r032"}
+{"approx_tokens": 954, "attempts": [{"accepted": false, "defect_codes": ["missing"], "n": 1, "signature": "4ec7653c8572"}, {"accepted": false, "defect_codes": ["missing"], "n": 2, "signature": "4ec7653c8572"}], "entered_with": ["missing"], "exit": "no_progress", "id": "r038"}
+{"approx_tokens": 477, "attempts": [{"accepted": true, "defect_codes": [], "n": 1, "signature": "e3b0c44298fc"}], "entered_with": ["enum"], "exit": "repaired", "id": "r040"}

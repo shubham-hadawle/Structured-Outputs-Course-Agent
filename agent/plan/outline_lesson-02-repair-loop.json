@@ -1,0 +1,44 @@
+{
+  "lesson_id": "L2",
+  "sections": [
+    {
+      "id": "2.1",
+      "title": "What a repair turn has to contain",
+      "one_idea": "A repair turn works because it carries the field path, the rule that broke and the offending value back to the model, which is information the original prompt never had.",
+      "covers": [
+        "BP3"
+      ],
+      "target_words": 460
+    },
+    {
+      "id": "2.2",
+      "title": "Retryable and terminal are different failures",
+      "one_idea": "Some defects cannot be repaired by any number of attempts because the information is not in the source or the contract itself is wrong, and spending attempts on them is how repair loops turn into cost with no yield.",
+      "covers": [
+        "BP3",
+        "BP4"
+      ],
+      "target_words": 470
+    },
+    {
+      "id": "2.3",
+      "title": "Bounding the loop before it bounds you",
+      "one_idea": "A repair loop needs an attempt cap, a token budget and a terminal exit, and the shape of those bounds is what separates a repair loop from an expensive infinite one.",
+      "covers": [
+        "BP3"
+      ],
+      "target_words": 440
+    },
+    {
+      "id": "2.4",
+      "title": "Prove the loop was worth adding",
+      "one_idea": "Repair yield measured on the same fixed corpus, before and after, is the only claim about a repair loop that survives contact with someone who has to pay for it.",
+      "covers": [
+        "BP5"
+      ],
+      "target_words": 420
+    }
+  ],
+  "diagram_brief": "The repair loop as a state machine with the two exits people forget: valid, terminal-defect, and budget-exhausted, with the attempt counter on the back edge and the defect list shown as the thing that travels back into the prompt. The branch that matters is terminal versus retryable, which readers consistently collapse into one arrow, and a state machine is the only form where that collapse is visibly wrong.",
+  "diagram_after": "2.2"
+}

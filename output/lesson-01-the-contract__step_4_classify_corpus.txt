@@ -1,0 +1,24 @@
+defect codes (occurrences, and how many records they touched):
+  missing                     10  across 3 records
+  enum                         2  across 2 records
+  float_parsing                2  across 2 records
+  extra_forbidden              2  across 2 records
+  list_type                    1  across 1 records
+  string_too_long              1  across 1 records
+  string_pattern_mismatch      1  across 1 records
+  truncated_json               1  across 1 records
+  refusal                      1  across 1 records
+
+field paths:
+  customer_email               3
+  severity                     2
+  refund_amount_usd            2
+  product_ids                  2
+  summary                      2
+  <root>                       2
+  category                     2
+  confidence                   1
+
+failed records with at least one retryable defect: 12/13
+
+CHECK: every response is accounted for -> 27 valid + 13 failed = 40

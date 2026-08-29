@@ -1,0 +1,15 @@
+corpus                     40
+valid before repair        27  (67.5%)
+valid after repair         37  (92.5%)
+failed strict              13  (1 of them terminal)
+entered the loop           12
+recovered                  10
+attempts spent             15  (~8922 tokens)
+
+the same recovery, over three different denominators:
+  / corpus    10/40  = 25.0%   <- measures your prompt
+  / failures  10/13  = 76.9%   <- credits the loop for records it never saw
+  / entrants  10/12  = 83.3%   <- repair yield
+
+CHECK: repair yield depends on its denominator -> 25.0% of corpus, 76.9% of failures, 83.3% of entrants
+CHECK: every record is still accounted for -> 27 + 10 + 2 + 1 = 40

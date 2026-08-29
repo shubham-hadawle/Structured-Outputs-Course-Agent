@@ -1,0 +1,21 @@
+contract: Ticket (extra=forbid, 3 closed enums, 6 required fields)
+
+13 records failed the contract:
+
+  r011  retry     enum
+  r014  retry     float_parsing
+  r016  retry     float_parsing
+  r018  retry     missing
+  r020  retry     list_type
+  r022  retry     extra_forbidden
+  r024  retry     string_too_long
+  r026  retry     string_pattern_mismatch
+  r030  retry     truncated_json
+  r032  retry     extra_forbidden,missing
+  r034  TERMINAL  refusal
+  r038  retry     missing
+  r040  retry     enum
+
+never entering the loop: ['r034']
+
+CHECK: failures loaded from lesson one -> 13 failed, 12 with a retryable defect

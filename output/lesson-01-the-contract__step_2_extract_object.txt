@@ -1,0 +1,23 @@
+no object could be extracted from 2 responses:
+  r030  truncated_json
+  r034  refusal
+more than one top-level object: ['r028']
+
+CHECK: envelope-safe extraction recovers an object -> 38/40 (95.0%)
+
+the regex everyone reaches for, on two records from this corpus:
+  r036 - the ticket quotes a customer writing: use {handler} }
+  r028 - the model returned two objects, the customer raised two issues
+
+  r036: extractor -> 1 object(s)
+    summary: Template rendering fails on field names containing braces, reported as
+    lazy   -> no parseable span
+    greedy -> Template rendering fails on field names containing braces, reported as
+
+  r028: extractor -> 2 object(s)
+    summary: CSV export is missing a column.
+    lazy   -> CSV export is missing a column.
+    greedy -> no parseable span
+
+CHECK: no single regex reads both records -> lazy on r036 fails, greedy on r028 fails
+CHECK: and where lazy does parse r028 it drops data silently -> returned 1 of 2 objects, no error

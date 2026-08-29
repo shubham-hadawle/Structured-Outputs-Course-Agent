@@ -1,0 +1,9 @@
+  r014: rescued by ['strip_currency']
+    refund_amount_usd '$45.00' -> 45.0
+  r016: rescued by ['nullish_to_null']
+    refund_amount_usd 'N/A' -> None
+
+rule hit counts: {'strip_currency': 1, 'nullish_to_null': 1, 'case_fold_enum': 0, 'trim_whitespace': 0}
+
+CHECK: normalisation rescues records without a model call -> 2 of 13 failures
+CHECK: two of the four rules never fire on this corpus -> case_fold_enum 0, trim_whitespace 0

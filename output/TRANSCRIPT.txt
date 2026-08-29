@@ -1,0 +1,355 @@
+$ python build/lesson-01-the-contract/step_1_load_corpus.py
+corpus: 40 captured responses from raw_responses.jsonl
+
+responses a bare json.loads() cannot read (7):
+  r003  JSONDecodeError: Expecting value
+  r006  JSONDecodeError: Expecting value
+  r009  JSONDecodeError: Extra data
+  r028  JSONDecodeError: Extra data
+  r030  JSONDecodeError: Unterminated string starting at
+  r034  JSONDecodeError: Expecting value
+  r036  JSONDecodeError: Expecting value
+
+CHECK: naive json.loads parses raw responses -> 33/40 (82.5%)
+
+$ python build/lesson-01-the-contract/step_2_extract_object.py
+no object could be extracted from 2 responses:
+  r030  truncated_json
+  r034  refusal
+more than one top-level object: ['r028']
+
+CHECK: envelope-safe extraction recovers an object -> 38/40 (95.0%)
+
+the regex everyone reaches for, on two records from this corpus:
+  r036 - the ticket quotes a customer writing: use {handler} }
+  r028 - the model returned two objects, the customer raised two issues
+
+  r036: extractor -> 1 object(s)
+    summary: Template rendering fails on field names containing braces, reported as
+    lazy   -> no parseable span
+    greedy -> Template rendering fails on field names containing braces, reported as
+
+  r028: extractor -> 2 object(s)
+    summary: CSV export is missing a column.
+    lazy   -> CSV export is missing a column.
+    greedy -> no parseable span
+
+CHECK: no single regex reads both records -> lazy on r036 fails, greedy on r028 fails
+CHECK: and where lazy does parse r028 it drops data silently -> returned 1 of 2 objects, no error
+
+$ python build/lesson-01-the-contract/step_3_contract.py
+r011 - the ticket says production is down; the model answered the question
+  status : invalid
+  record : None
+  defect : - severity: Input should be 'low', 'medium', 'high' or 'critical' (got 'Urgent') [enum]  retryable=True
+
+CHECK: r011 produces one defect at severity -> enum: 'Urgent'
+CHECK: a conforming response yields a record and no defects -> valid, 0 defects
+{
+  "path": "severity",
+  "code": "enum",
+  "message": "Input should be 'low', 'medium', 'high' or 'critical'",
+  "value": "Urgent",
+  "retryable": true
+}
+
+$ python build/lesson-01-the-contract/step_4_classify_corpus.py
+defect codes (occurrences, and how many records they touched):
+  missing                     10  across 3 records
+  enum                         2  across 2 records
+  float_parsing                2  across 2 records
+  extra_forbidden              2  across 2 records
+  list_type                    1  across 1 records
+  string_too_long              1  across 1 records
+  string_pattern_mismatch      1  across 1 records
+  truncated_json               1  across 1 records
+  refusal                      1  across 1 records
+
+field paths:
+  customer_email               3
+  severity                     2
+  refund_amount_usd            2
+  product_ids                  2
+  summary                      2
+  <root>                       2
+  category                     2
+  confidence                   1
+
+failed records with at least one retryable defect: 12/13
+
+CHECK: every response is accounted for -> 27 valid + 13 failed = 40
+
+$ python build/lesson-01-the-contract/step_5_write_report.py
+wrote out\contract_report.json (24771 bytes)
+CHECK: report written and reloadable -> contract_report.json, 40 records, 27 valid
+
+$ python build/lesson-02-repair-loop/step_1_load_failures.py
+contract: Ticket (extra=forbid, 3 closed enums, 6 required fields)
+
+13 records failed the contract:
+
+  r011  retry     enum
+  r014  retry     float_parsing
+  r016  retry     float_parsing
+  r018  retry     missing
+  r020  retry     list_type
+  r022  retry     extra_forbidden
+  r024  retry     string_too_long
+  r026  retry     string_pattern_mismatch
+  r030  retry     truncated_json
+  r032  retry     extra_forbidden,missing
+  r034  TERMINAL  refusal
+  r038  retry     missing
+  r040  retry     enum
+
+never entering the loop: ['r034']
+
+CHECK: failures loaded from lesson one -> 13 failed, 12 with a retryable defect
+
+$ python build/lesson-02-repair-loop/step_2_render_repair.py
+The JSON object you returned did not satisfy the contract.
+
+The contract:
+ticket_id          string matching TCK-<four digits>
+category           one of: billing, bug, feature_request, account_access, other
+severity           one of: low, medium, high, critical
+customer_email     string containing @
+refund_requested   boolean
+refund_amount_usd  number >= 0, or null when no refund is requested
+product_ids        array of strings matching SKU-<three digits>
+summary            string, at most 200 characters
+sentiment          one of: positive, neutral, negative, unknown
+needs_human        boolean
+No other keys are allowed.
+
+You returned:
+---
+{"severity": "Urgent", ...}
+---
+
+Validation found these defects:
+- severity: Input should be 'low', 'medium', 'high' or 'critical' (got 'Urgent')
+
+Fix exactly these defects and leave every other field byte-identical. This is a
+repair, not a second draft: changing a field that already validated makes the next
+failure impossible to attribute.
+
+If a defect exists because the source ticket genuinely does not contain the
+information, say so rather than inventing a value that satisfies the contract.
+
+Return one JSON object and nothing else.
+
+defect signature: 61ed0be5313a
+
+CHECK: the repair message names field, rule and value -> severity / enum / 'Urgent'
+
+$ python build/lesson-02-repair-loop/step_3_repair_model.py
+captured repair turns: 15
+  r011 attempt 1
+  r014 attempt 1
+  r016 attempt 1
+  r018 attempt 1
+  r020 attempt 1
+  r022 attempt 1
+  r024 attempt 1
+  r024 attempt 2
+  r026 attempt 1
+  r030 attempt 1
+  r032 attempt 1
+  r032 attempt 2
+  r038 attempt 1
+  r038 attempt 2
+  r040 attempt 1
+
+(r011, 1) replayed 370 chars
+(r011, 7) raised: MissingRepairTurn
+
+CHECK: recorded turns replay, unrecorded ones raise -> (r011,1) ok, (r011,7) raised
+
+$ python build/lesson-02-repair-loop/step_4_repair_loop.py
+  r011  repaired          attempts=1  entered_with=enum
+  r014  repaired          attempts=1  entered_with=float_parsing
+  r016  repaired          attempts=1  entered_with=float_parsing
+  r018  repaired          attempts=1  entered_with=missing
+  r020  repaired          attempts=1  entered_with=list_type
+  r022  repaired          attempts=1  entered_with=extra_forbidden
+  r024  repaired          attempts=2  entered_with=string_too_long
+  r026  repaired          attempts=1  entered_with=string_pattern_mismatch
+  r030  repaired          attempts=1  entered_with=truncated_json
+  r032  no_progress       attempts=2  entered_with=extra_forbidden,missing
+  r038  no_progress       attempts=2  entered_with=missing
+  r040  repaired          attempts=1  entered_with=enum
+
+exits: {'repaired': 10, 'no_progress': 2} + terminal (never entered): 1
+wrote repair_ledger.jsonl (12 lines), 15 model calls
+
+CHECK: the loop stops for a named reason every time -> repaired 10, no_progress 2, terminal 1
+
+CHECK: a tight budget changes the outcome -> repaired 10 -> 4, budget_exhausted 8
+
+$ python build/lesson-02-repair-loop/step_5_measure_yield.py
+corpus                     40
+valid before repair        27  (67.5%)
+valid after repair         37  (92.5%)
+failed strict              13  (1 of them terminal)
+entered the loop           12
+recovered                  10
+attempts spent             15  (~8922 tokens)
+
+the same recovery, over three different denominators:
+  / corpus    10/40  = 25.0%   <- measures your prompt
+  / failures  10/13  = 76.9%   <- credits the loop for records it never saw
+  / entrants  10/12  = 83.3%   <- repair yield
+
+CHECK: repair yield depends on its denominator -> 25.0% of corpus, 76.9% of failures, 83.3% of entrants
+CHECK: every record is still accounted for -> 27 + 10 + 2 + 1 = 40
+
+$ python build/lesson-03-the-measured-pipeline/step_1_normalise.py
+  r014: rescued by ['strip_currency']
+    refund_amount_usd '$45.00' -> 45.0
+  r016: rescued by ['nullish_to_null']
+    refund_amount_usd 'N/A' -> None
+
+rule hit counts: {'strip_currency': 1, 'nullish_to_null': 1, 'case_fold_enum': 0, 'trim_whitespace': 0}
+
+CHECK: normalisation rescues records without a model call -> 2 of 13 failures
+CHECK: two of the four rules never fire on this corpus -> case_fold_enum 0, trim_whitespace 0
+
+$ python build/lesson-03-the-measured-pipeline/step_2_ladder.py
+  r001  strict      
+  r002  strict      
+  r003  strict      
+  r004  strict      
+  r005  strict      
+  r006  strict      
+  r007  strict      
+  r008  strict      
+  r009  strict      
+  r010  strict      
+  r011  repaired     attempts=1
+  r012  strict      
+  r013  strict      
+  r014  normalised   via ['strip_currency']
+  r015  strict      
+  r016  normalised   via ['nullish_to_null']
+  r017  strict      
+  r018  repaired     attempts=1
+  r019  strict      
+  r020  repaired     attempts=1
+  r021  strict      
+  r022  repaired     attempts=1
+  r023  strict      
+  r024  repaired     attempts=2
+  r025  strict      
+  r026  repaired     attempts=1
+  r027  strict      
+  r028  strict      
+  r029  strict      
+  r030  repaired     attempts=1
+  r031  strict      
+  r032  quarantined  (no_progress) attempts=2
+  r033  strict      
+  r034  quarantined  (refusal)
+  r035  strict      
+  r036  strict      
+  r037  strict      
+  r038  quarantined  (no_progress) attempts=2
+  r039  strict      
+  r040  repaired     attempts=1
+
+wrote pipeline_ledger.jsonl (40 lines), 13 model calls
+
+CHECK: every record leaves by exactly one named exit -> normalised 2 + quarantined 3 + repaired 8 + strict 27 = 40
+
+$ python build/lesson-03-the-measured-pipeline/step_3_diff_ledgers.py
+lesson two ledger: 12 records that entered its loop
+  r014: repaired -> normalised
+  r016: repaired -> normalised
+
+CHECK: adding the normalisation rung moved exactly the records it should -> 2 changed, repaired 10 -> 8
+
+$ python build/lesson-03-the-measured-pipeline/step_4_report.py
+# Structured extraction pipeline - run report
+
+corpus: 40 captured responses (`build/fixtures/raw_responses.jsonl`)
+
+One record is 2.5% of this corpus, so a difference of two or three
+records between two configurations is inside the noise. These figures are exact
+for this fixed input; they are not a production baseline.
+
+Rung 0, the constrained call, is not exercised: this corpus was captured with
+structured outputs mode off, which is what the traffic looks like when that
+guarantee is unavailable. On a constrained path most records would never reach
+rung 1 and the rates below would not be comparable to these.
+
+## The five numbers
+
+| metric | value | over |
+| --- | --- | --- |
+| parse rate | 38/40 (95.0%) | the corpus |
+| validity rate | 37/40 (92.5%) | the corpus |
+| repair yield | 8/10 (80.0%) | records that reached rung 3 |
+| quarantine rate | 3/40 (7.5%) | the corpus |
+| attempts per accepted | 13/37 (0.35) | accepted records |
+
+Two of these are not over the corpus. Repair yield counts only the records the
+loop was given; attempts per accepted is over what came out, not what went in.
+
+## Contract strength
+
+- required fields: 8
+- closed enums: 3
+- rejects unknown keys: True
+
+Read these next to the rates above. Loosening the contract improves every rate
+on this page while making the pipeline worse, and this block is what makes that
+visible.
+
+## Exits
+
+| exit | records |
+| --- | --- |
+| normalised | 2 |
+| quarantined | 3 |
+| repaired | 8 |
+| strict | 27 |
+| **total** | **40** |
+
+Quarantine is a rung, not a reason. Each reason below is a different
+operational fact - a refusal, a loop that stopped converging, an attempt cap,
+an exhausted budget - and they are deliberately not collapsed into one state.
+
+| quarantine reason | records |
+| --- | --- |
+| no_progress | 2 |
+| refusal | 1 |
+
+## Defect codes seen
+
+| code | records |
+| --- | --- |
+| missing | 3 |
+| enum | 2 |
+| float_parsing | 2 |
+| extra_forbidden | 2 |
+| list_type | 1 |
+| string_too_long | 1 |
+| string_pattern_mismatch | 1 |
+| truncated_json | 1 |
+| refusal | 1 |
+
+## What this report does not say
+
+Every number here measures conformance to the contract, not correctness. A
+record where the model read a routine billing question and confidently returned
+`severity: critical` is schema-perfect, wrong, and counted above as a success.
+Measuring that needs labelled data and a different kind of evaluation.
+
+CHECK: the five numbers are printed with their denominators -> validity 37/40, quarantine 3/40, yield 8/10
+wrote report.md and pipeline_ledger.jsonl
+
+$ python build/lesson-03-the-measured-pipeline/step_5_reproduce.py
+run 1: 589d6212f052c5b80e36d0bbb249ceb7c9bce5d2858df97b0645c80a3d34bc10
+run 2: 589d6212f052c5b80e36d0bbb249ceb7c9bce5d2858df97b0645c80a3d34bc10
+
+CHECK: two runs produce byte-identical reports -> sha256 match

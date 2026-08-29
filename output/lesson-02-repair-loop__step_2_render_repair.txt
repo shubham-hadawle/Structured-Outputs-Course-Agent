@@ -1,0 +1,35 @@
+The JSON object you returned did not satisfy the contract.
+
+The contract:
+ticket_id          string matching TCK-<four digits>
+category           one of: billing, bug, feature_request, account_access, other
+severity           one of: low, medium, high, critical
+customer_email     string containing @
+refund_requested   boolean
+refund_amount_usd  number >= 0, or null when no refund is requested
+product_ids        array of strings matching SKU-<three digits>
+summary            string, at most 200 characters
+sentiment          one of: positive, neutral, negative, unknown
+needs_human        boolean
+No other keys are allowed.
+
+You returned:
+---
+{"severity": "Urgent", ...}
+---
+
+Validation found these defects:
+- severity: Input should be 'low', 'medium', 'high' or 'critical' (got 'Urgent')
+
+Fix exactly these defects and leave every other field byte-identical. This is a
+repair, not a second draft: changing a field that already validated makes the next
+failure impossible to attribute.
+
+If a defect exists because the source ticket genuinely does not contain the
+information, say so rather than inventing a value that satisfies the contract.
+
+Return one JSON object and nothing else.
+
+defect signature: 61ed0be5313a
+
+CHECK: the repair message names field, rule and value -> severity / enum / 'Urgent'

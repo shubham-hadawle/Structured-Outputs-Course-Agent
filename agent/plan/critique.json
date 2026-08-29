@@ -1,0 +1,41 @@
+{
+  "prerequisite_order_ok": true,
+  "checkpoints_covered": [
+    "C1.1",
+    "C1.2",
+    "C1.3",
+    "C2.1",
+    "C2.2",
+    "C3.1",
+    "C3.2",
+    "C3.3"
+  ],
+  "artifacts_compound": true,
+  "findings": [
+    {
+      "severity": "warning",
+      "where": "lesson-03 section 3.1 vs build/lesson-03-the-measured-pipeline/step_2_ladder.py",
+      "finding": "The ladder in section 3.1 opens with rung 0, the constrained call, and the implemented ladder does not have one, because the corpus was captured with structured outputs mode off. The gap is now stated in the step's docstring, in the walkthrough and in the generated report, but it is disclosed rather than closed: a learner on a constrained path still has to add that rung themselves.",
+      "action": "Acceptable to ship disclosed. Closing it properly means a second corpus captured with the constraint on, which would also give the course a before-and-after worth measuring."
+    },
+    {
+      "severity": "warning",
+      "where": "the whole course",
+      "finding": "Nothing in the course measures whether an accepted record is correct. Every metric is conformance to the contract, and a confidently wrong severity on a schema-valid record is counted as a success throughout. This is disclosed in 3.3 and in the generated report, but it is a real ceiling on what the capstone can tell anyone.",
+      "action": "Keep the disclosure prominent in the report rather than only in prose, and name the missing piece - a labelled gold set - so the reader knows what they would build next."
+    },
+    {
+      "severity": "warning",
+      "where": "lesson-02 section 2.4 and lesson-03 section 3.3",
+      "finding": "Both sections argue about denominators. 2.4 does it for repair yield specifically and 3.3 does it across the five metrics, so neither carries two ideas, but the ground is adjacent enough that a reader may feel the second one repeating the first.",
+      "action": "Leave as is; the repetition is load-bearing because the denominator error is the one the build-along output would otherwise let a reader make twice."
+    },
+    {
+      "severity": "warning",
+      "where": "build/fixtures/raw_responses.jsonl",
+      "finding": "Every number the course prints is computed over a single 40-record corpus, which is small enough that one record is 2.5 percentage points. Differences of a couple of records between configurations are inside the noise a larger corpus would reveal, and the course asserts exact counts rather than ranges.",
+      "action": "Say the corpus size limit out loud where the metrics are introduced, so the reader does not carry the precision of these figures into a production baseline."
+    }
+  ],
+  "verdict": "ship"
+}
