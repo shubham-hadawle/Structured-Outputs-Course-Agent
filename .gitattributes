@@ -1,0 +1,4 @@
+# Keep every text file LF in the repo and on checkout, on every platform.
+# The generated artifacts are byte-for-byte reproducible; CRLF conversion
+# would make every regenerated file look changed on a non-Windows machine.
+* text=auto eol=lf
